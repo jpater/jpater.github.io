@@ -30,6 +30,7 @@
           <div class="release-body">
             <div class="platform-links">
               <button class="button button-secondary" type="button" id="play-album">Play the whole album</button>
+              <button class="button button-secondary" type="button" id="skip-song" hidden>Skip to next song</button>
             </div>
 
             <div class="track-list">
@@ -146,15 +147,19 @@
     <script>
       const players = Array.from(document.querySelectorAll(".track-card audio"));
       const albumButton = document.getElementById("play-album");
+      const skipButton = document.getElementById("skip-song");
       let albumMode = false;
+      let current = 0;
 
       function setAlbumMode(on) {
         albumMode = on;
         albumButton.textContent = on ? "Stop album playback" : "Play the whole album";
+        skipButton.hidden = !on;
       }
 
       players.forEach((player, index) => {
         player.addEventListener("play", () => {
+          current = index;
           players.forEach((other) => {
             if (other !== player) other.pause();
           });
@@ -168,6 +173,17 @@
             setAlbumMode(false);
           }
         });
+      });
+
+      skipButton.addEventListener("click", () => {
+        const next = players[current + 1];
+        players[current].pause();
+        if (next) {
+          next.currentTime = 0;
+          next.play();
+        } else {
+          setAlbumMode(false);
+        }
       });
 
       albumButton.addEventListener("click", () => {
