@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>2027 Pre-release | Les Dérailleurs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Les Dérailleurs home">
+          <img src="derailleurs-logo.jpg" alt="Les Dérailleurs logo" class="brand-logo" />
+        </a>
+      </header>
+
+      <main>
+        <section class="hero music-hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Pre-release</p>
+            <h1>2027 Pre-release</h1>
+            <p class="intro">
+              This is a pre-release version of the album Les Dérailleurs will be releasing in spring 2027. The songs have been mastered by Mark Alan Miller – full credits are forthcoming.
+            </p>
+          </div>
+        </section>
+
+        <section class="release-card no-art">
+          <div class="release-body">
+            <div class="platform-links">
+              <button class="button button-secondary" type="button" id="play-album">Play the whole album</button>
+            </div>
+
+            <div class="track-list">
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>1. Adversary</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/adversary/Adversary-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>2. Work it Out</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Work-it-Out-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>3. Places</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Places-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>4. Figure it Out</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Figure-it-Out-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>5. Think of Something</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Think-of-Something-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>6. Where Did I Go</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Where-Did-I-Go-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>7. Starting Something</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Starting-Something-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>8. Leave it On</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Leave-it-On-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>9. Flight</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Flight-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>10. Stay Out</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Stay-Out-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>11. Save Ourselves</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Save-Ourselves-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>12. Cover</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Cover-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+              <article class="track-card">
+                <div class="track-copy">
+                  <strong>13. Good Thing</strong>
+                </div>
+                <audio controls preload="none">
+                  <source src="Music/Pre-release/Good-Thing-Derailleurs-2026.m4a" type="audio/mp4" />
+                </audio>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const players = Array.from(document.querySelectorAll(".track-card audio"));
+      const albumButton = document.getElementById("play-album");
+      let albumMode = false;
+
+      function setAlbumMode(on) {
+        albumMode = on;
+        albumButton.textContent = on ? "Stop album playback" : "Play the whole album";
+      }
+
+      players.forEach((player, index) => {
+        player.addEventListener("play", () => {
+          players.forEach((other) => {
+            if (other !== player) other.pause();
+          });
+        });
+        player.addEventListener("ended", () => {
+          const next = players[index + 1];
+          if (albumMode && next) {
+            next.currentTime = 0;
+            next.play();
+          } else {
+            setAlbumMode(false);
+          }
+        });
+      });
+
+      albumButton.addEventListener("click", () => {
+        if (albumMode) {
+          setAlbumMode(false);
+          players.forEach((player) => player.pause());
+        } else {
+          setAlbumMode(true);
+          players.forEach((player) => {
+            player.pause();
+            player.currentTime = 0;
+          });
+          players[0].play();
+        }
+      });
+    </script>
+  </body>
+</html>
