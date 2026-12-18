@@ -57,9 +57,17 @@ img {
   backdrop-filter: blur(14px);
 }
 
+.brand {
+  display: block;
+  background: #c0202b;
+  line-height: 0;
+}
+
 .brand-logo {
+  display: block;
   width: min(340px, 40vw);
   height: auto;
+  mix-blend-mode: multiply;
 }
 
 .site-nav {
