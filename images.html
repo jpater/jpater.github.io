@@ -182,5 +182,28 @@
         </section>
       </main>
     </div>
+    <div class="lightbox" id="lightbox" hidden>
+      <img alt="" />
+      <p></p>
+    </div>
+    <script>
+      (function () {
+        var box = document.getElementById("lightbox");
+        var big = box.querySelector("img");
+        var cap = box.querySelector("p");
+        function close() { box.hidden = true; big.removeAttribute("src"); }
+        document.querySelectorAll(".gallery img").forEach(function (img) {
+          img.addEventListener("click", function () {
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            var fc = img.parentNode.querySelector("figcaption");
+            cap.textContent = fc ? fc.textContent : "";
+            box.hidden = false;
+          });
+        });
+        box.addEventListener("click", close);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      })();
+    </script>
   </body>
 </html>
